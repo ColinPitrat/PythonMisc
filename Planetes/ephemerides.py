@@ -99,6 +99,12 @@ class Ephemeride(object):
         self.coeffs = collections.OrderedDict()
         self.polynoms = collections.OrderedDict()
 
+    def firstJulianDay(self):
+        return int(dateToJulien(list(self.coeffs.keys())[0]))+1
+
+    def lastJulianDay(self):
+        return int(dateToJulien(list(self.coeffs.keys())[-1]))
+
     def AddCoeffs(self, axe, debut, coeffs):
         if debut not in self.coeffs:
             self.coeffs[debut] = {}
@@ -106,7 +112,7 @@ class Ephemeride(object):
         self.coeffs[debut][axe] = coeffs
 
     def ValeurA(self, axe, date):
-      debut = self.polynoms.keys()[0]
+      debut = list(self.polynoms.keys())[0]
       val = debut
       while val <= date:
         debut = val
